@@ -1,91 +1,96 @@
-> **👉 请从 [Chrome 应用商店安装麦田发布助手](https://chromewebstore.google.com/detail/eaaipbilkhibicihiollecmbpneikpnj)**，自动更新，不用下载代码、不用开开发者模式；配合 [麦田](https://github.com/CzzzzzzJ/mdldm-maitian) 使用时，安装向导会带你装。本仓库是源码，供开发参考。
+> **👉 Hãy cài [Trợ lý đăng bài Maitian từ Chrome Web Store](https://chromewebstore.google.com/detail/eaaipbilkhibicihiollecmbpneikpnj)** — tự động cập nhật, không cần tải code, không cần bật chế độ nhà phát triển; khi dùng cùng [Maitian](https://github.com/CzzzzzzJ/mdldm-maitian), trình hướng dẫn cài đặt sẽ dẫn bạn cài đặt. Repo này là mã nguồn, để tham khảo khi phát triển.
 >
-> 本仓库停在 0.5.1（MIT，继续可用）。商店版免费、持续更新；之后新版本的源码在会员仓库更新。
+> **Ghi chú bản Việt Nam (Maitian VN):** Đây là bản thích ứng cho creator Việt Nam, dựa trên repo gốc của CzzzzzzJ/mdldm.
+> Nền tảng chính là YouTube / Instagram / Threads / X / TikTok / Facebook; các nền tảng Trung Quốc (Bilibili / Douyin / Xiaohongshu / Channels) đã tắt trong config mặc định.
+> Thông báo dùng Telegram thay cho Feishu, TikTok / Facebook chỉ điền form và bạn tự bấm đăng, múi giờ +07:00; bản này bổ sung thêm adapter TikTok và Facebook.
+> Repo gốc: https://github.com/CzzzzzzJ/mdldm-maitian-publisher · Repo VN hiện tại: https://github.com/voduykhanh2201-lab/dai-dien-publisher · Hub VN: https://github.com/voduykhanh2201-lab/dai-dien
+>
+> Repo này dừng ở 0.5.1 (MIT, vẫn dùng được). Bản trên cửa hàng miễn phí, cập nhật liên tục; mã nguồn của các phiên bản mới sau này được cập nhật trong repo dành cho thành viên.
 
 <div align="center">
 
-<img src="docs/readme/banner.png" alt="麦田发布助手 · 一期视频一键填好六个平台，只填写不发布" />
+<img src="docs/readme/banner.png" alt="Trợ lý đăng bài Maitian · Một video, một lần bấm điền xong sáu nền tảng, chỉ điền không đăng" />
 
-# 麦田发布助手
+# Trợ lý đăng bài Maitian
 
-**麦田工作台的发布引擎：一期视频，一键填好 B 站、小红书、抖音、视频号、YouTube、X、Instagram 七个平台；Obsidian 笔记，一键写进 X 长文。**
+**Công cụ đăng bài của Maitian Workbench: một video, một lần bấm điền xong Bilibili, Xiaohongshu, Douyin, Video Channels, YouTube, X, Instagram — bảy nền tảng (Bilibili, Douyin, Xiaohongshu và Video Channels đã tắt trong config mặc định của bản VN); ghi chú Obsidian, một lần bấm viết vào bài dài trên X.**
 
-只负责填写，最后的「发布」由你自己点。可以单独用，也可以交给 [麦田](https://github.com/CzzzzzzJ/mdldm-maitian) 定时调度、发完自动取链接、每天采数据。
+Chỉ phụ trách điền, nút “Đăng” cuối cùng do bạn tự bấm. Có thể dùng riêng, hoặc giao cho [Maitian](https://github.com/CzzzzzzJ/mdldm-maitian) chạy theo lịch, đăng xong tự lấy link, mỗi ngày thu thập dữ liệu.
 
 [![Chrome Extension](https://img.shields.io/badge/Chrome-Manifest%20V3-2f6bff.svg)](manifest.json)
 [![Version](https://img.shields.io/badge/version-0.3.1-ffd43b.svg)](manifest.json)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/CzzzzzzJ/mdldm-maitian-publisher?style=social)](https://github.com/CzzzzzzJ/mdldm-maitian-publisher/stargazers)
 
-[安装](#安装) · [和麦田一起用](#和麦田一起用) · [视频多平台分发](#视频多平台分发) · [X 长文](#x-长文使用) · [原理](#原理和踩过的坑)
+[Cài đặt](#cài-đặt) · [Dùng cùng Maitian](#dùng-cùng-maitian) · [Phân phối video đa nền tảng](#phân-phối-video-đa-nền-tảng) · [Bài dài trên X](#sử-dụng-bài-dài-trên-x) · [Nguyên lý](#nguyên-lý-và-các-lỗi-đã-gặp)
 
-[麦田工作台](https://github.com/CzzzzzzJ/mdldm-maitian) · [X / Twitter](https://x.com/czzzzzzJ_) · [联系作者](#联系作者)
+[Maitian Workbench](https://github.com/CzzzzzzJ/mdldm-maitian) · [X / Twitter](https://x.com/czzzzzzJ_) · [Liên hệ tác giả](#liên-hệ-tác-giả)
 
 </div>
 
 > [!TIP]
-> **想系统学会用 AI 做这类小工具？** 这个插件是我用 Claude Code 做出来的。从 0 基础到用 AI 做出自己的产品，完整课程和每周直播都在 👉 **[麦当的知识站 mdldm.club](https://www.mdldm.club/ai-course-promotion?utm_source=github&utm_medium=readme&utm_campaign=publisher)**
+> **Muốn học một cách hệ thống cách dùng AI để làm những công cụ nhỏ như thế này?** Plugin này tôi làm bằng Claude Code. Từ con số 0 đến tự dùng AI làm ra sản phẩm của riêng mình, khóa học đầy đủ và buổi livestream hàng tuần đều có tại 👉 **[Trang kiến thức của 麦当 mdldm.club](https://www.mdldm.club/ai-course-promotion?utm_source=github&utm_medium=readme&utm_campaign=publisher)**
 
-<p align="center"><img src="https://github.com/CzzzzzzJ/mdldm-maitian/releases/download/media/maitian-publish.gif" alt="一期视频的完整发布流程：Agent 写文案 → 麦田排期 → 插件分批填写各平台 → 国内平台你来点发布" /></p>
-<p align="center"><sub>和麦田一起用的完整流程（各平台页面为示意，<a href="https://github.com/CzzzzzzJ/mdldm-maitian/releases/download/media/maitian-publish.mp4">高清 MP4</a>）</sub></p>
+<p align="center"><img src="https://github.com/CzzzzzzJ/mdldm-maitian/releases/download/media/maitian-publish.gif" alt="Quy trình đăng bài đầy đủ cho một video: Agent viết văn bản → Maitian xếp lịch → Plugin điền lần lượt cho từng nền tảng → Nền tảng trong nước do bạn tự bấm đăng" /></p>
+<p align="center"><sub>Quy trình đầy đủ khi dùng cùng Maitian (trang của từng nền tảng chỉ mang tính minh họa, <a href="https://github.com/CzzzzzzJ/mdldm-maitian/releases/download/media/maitian-publish.mp4">MP4 chất lượng cao</a>)</sub></p>
 
 <details>
-<summary>只看插件面板的操作演示</summary>
+<summary>Chỉ xem demo thao tác trên bảng điều khiển của plugin</summary>
 
-<p align="center"><img src="https://github.com/CzzzzzzJ/mdldm-maitian-publisher/releases/download/media/publish-demo.gif" alt="视频分发流程演示：打开插件、选 NAS 发布目录、校验、一键填写六个平台" /></p>
-<p align="center"><sub>视频分发流程演示（示意界面，<a href="https://github.com/CzzzzzzJ/mdldm-maitian-publisher/releases/download/media/publish-demo.mp4">高清 MP4</a>）</sub></p>
+<p align="center"><img src="https://github.com/CzzzzzzJ/mdldm-maitian-publisher/releases/download/media/publish-demo.gif" alt="Demo quy trình phân phối video: mở plugin, chọn thư mục đăng trên NAS, kiểm tra, một lần bấm điền sáu nền tảng" /></p>
+<p align="center"><sub>Demo quy trình phân phối video (giao diện minh họa, <a href="https://github.com/CzzzzzzJ/mdldm-maitian-publisher/releases/download/media/publish-demo.mp4">MP4 chất lượng cao</a>)</sub></p>
 
 </details>
 
-## 它能做什么
+## Nó làm được gì
 
-### 视频多平台分发（v0.2 新增）
+### Phân phối video đa nền tảng (mới trong v0.2)
 
-| 能力 | 说明 |
+| Khả năng | Mô tả |
 | --- | --- |
-| 一个工程文件 | 每期视频一个目录：成片、封面、`publish.json`（各平台标题、正文、标签、用哪张封面） |
-| 七个平台一键填写 | 自动打开 B 站、小红书、抖音、视频号、YouTube、X、Instagram 的上传页，传视频、传封面、填标题正文、选话题 |
-| 大文件直传 | 视频通过 Chrome 调试接口直接交本地路径，1.5GB 的成片也不卡 |
-| 发前校验 | 字数上限、必带标签、小红书/抖音/视频号不放链接和微信号，有问题先拦下 |
-| 等上传完再补封面 | 小红书、视频号要等视频传完才能改封面，插件在后台等着，传完自动补上 |
-| 定时发布 | `publish.json` 写上时间，七个平台的定时都会设好（B 站、小红书、抖音、视频号、YouTube、X、Instagram） |
-| 不打扰 | 上传页在后台打开，填写时不抢你正在看的页面；关掉面板也继续跑，工具栏图标显示进度，结束弹通知 |
-| 安全 | 只填写，**不会点发布**；每个平台一张状态卡，跳过了什么、哪里异常都写清楚 |
+| Một thư mục cho mỗi video | Mỗi video một thư mục: video thành phẩm, ảnh bìa, `publish.json` (tiêu đề, nội dung, thẻ tag và ảnh bìa dùng cho từng nền tảng) |
+| Điền một lần cho bảy nền tảng | Tự động mở trang đăng tải của Bilibili, Xiaohongshu, Douyin, Video Channels, YouTube, X, Instagram, tải video, tải ảnh bìa, điền tiêu đề và nội dung, chọn chủ đề (Bilibili, Douyin, Xiaohongshu, Video Channels đã tắt trong config mặc định của bản VN) |
+| Tải trực tiếp file lớn | Video được đưa qua giao diện gỡ lỗi của Chrome bằng đường dẫn local, video thành phẩm 1,5 GB cũng không bị kẹt |
+| Kiểm tra trước khi đăng | Giới hạn số ký tự, thẻ tag bắt buộc, Xiaohongshu / Douyin / Video Channels không được để link và tài khoản WeChat — có vấn đề sẽ chặn lại trước (Bilibili, Douyin, Xiaohongshu, Video Channels đã tắt trong config mặc định của bản VN) |
+| Đợi tải xong mới bổ sung ảnh bìa | Xiaohongshu, Video Channels phải đợi video tải xong mới đổi được ảnh bìa, plugin sẽ đợi ở chế độ nền, tải xong tự bổ sung |
+| Đăng theo lịch | Ghi thời gian vào `publish.json`, lịch đăng của bảy nền tảng sẽ được đặt sẵn (Bilibili, Xiaohongshu, Douyin, Video Channels, YouTube, X, Instagram) |
+| Không làm phiền | Trang đăng mở ở chế độ nền, khi điền không chiếm trang bạn đang xem; đóng bảng điều khiển vẫn tiếp tục chạy, biểu tượng trên thanh công cụ hiển thị tiến độ, xong sẽ hiện thông báo |
+| An toàn | Chỉ điền, **không bấm đăng**; mỗi nền tảng có một thẻ trạng thái, đã bỏ qua gì, chỗ nào bất thường đều ghi rõ |
 
-### X 长文
+### Bài dài trên X
 
-| 能力 | 说明 |
+| Khả năng | Mô tả |
 | --- | --- |
-| 直连本地 Obsidian | 选一次库文件夹，之后直接读取笔记和图片，不需要装 Obsidian 插件 |
-| 按顺序插入 | 标题、封面、段落、小标题、引用、列表、链接、图片，和笔记里的顺序一致 |
-| 自动处理图片 | 支持 `![[图片]]` 和 `![](图片)`，大图自动压缩，每张图等上传稳定后再继续 |
-| 逐段核对 | 插完自动对照原文，漏掉的段落补回原位 |
-| 安全 | 只写草稿，**不会点发布**；插入中途切换标签页也不影响 |
+| Kết nối trực tiếp với Obsidian trên máy | Chọn thư mục thư viện một lần, sau đó đọc trực tiếp ghi chú và hình ảnh, không cần cài plugin Obsidian |
+| Chèn theo đúng thứ tự | Tiêu đề, ảnh bìa, đoạn văn, tiêu đề nhỏ, trích dẫn, danh sách, link, hình ảnh — đúng thứ tự như trong ghi chú |
+| Tự xử lý hình ảnh | Hỗ trợ `![[hình ảnh]]` và `![](hình ảnh)`, ảnh lớn tự nén, mỗi ảnh đợi tải lên ổn định rồi mới tiếp tục |
+| Đối chiếu từng đoạn | Chèn xong tự đối chiếu với bản gốc, đoạn nào thiếu sẽ chèn lại đúng vị trí |
+| An toàn | Chỉ viết bản nháp, **không bấm đăng**; đang chèn mà chuyển tab cũng không ảnh hưởng |
 
-<p align="center"><img src="docs/assets/panel.png" width="380" alt="Obsidian → X 长文 插件侧边栏：选择笔记、预览结构、一键插入" /></p>
+<p align="center"><img src="docs/assets/panel.png" width="380" alt="Thanh bên của plugin Obsidian → bài dài trên X: chọn ghi chú, xem trước cấu trúc, một lần bấm chèn" /></p>
 
-## 安装
+## Cài đặt
 
-1. 下载本仓库：`git clone https://github.com/CzzzzzzJ/mdldm-maitian-publisher.git`，或点右上角 **Code → Download ZIP** 后解压
-2. Chrome 打开 `chrome://extensions`，打开右上角「开发者模式」
-3. 点「加载已解压的扩展程序」，选择仓库文件夹
-4. 点工具栏的拼图图标，把「麦田发布助手」固定出来
+1. Tải repo này: `git clone https://github.com/CzzzzzzJ/mdldm-maitian-publisher.git`, hoặc bấm **Code → Download ZIP** ở góc phải trên rồi giải nén
+2. Mở `chrome://extensions` trên Chrome, bật “Chế độ nhà phát triển” ở góc phải trên
+3. Bấm “Tải tiện ích đã giải nén”, chọn thư mục repo
+4. Bấm biểu tượng mảnh ghép trên thanh công cụ, ghim “麦田发布助手” ra ngoài
 
-## 和麦田一起用
+## Dùng cùng Maitian
 
-[麦田](https://github.com/CzzzzzzJ/mdldm-maitian) 是一套给多平台博主的开源工作台：分发和定时、各平台数据留存和大屏、接入你自己的站点看转化。三者分工：
+[Maitian](https://github.com/CzzzzzzJ/mdldm-maitian) là bộ công cụ làm việc mã nguồn mở cho creator đa nền tảng: phân phối và hẹn giờ, lưu trữ dữ liệu các nền tảng và dashboard, kết nối website của riêng bạn để xem chuyển đổi. Ba phần phân công như sau:
 
-| 部分 | 做什么 |
+| Phần | Làm gì |
 | --- | --- |
-| 发布 skill（在麦田仓库 `skills/`） | 让 AI 助手看片、写各平台文案、生成 `publish.json` 并校验 |
-| **麦田发布助手（本仓库）** | 各平台适配器：打开上传页、传视频和封面、填文案、设定时 |
-| 麦田 | 什么时候跑、跑到哪、防重、到点取链接、每天采数据、飞书通知 |
+| Skill đăng bài (trong repo Maitian, thư mục `skills/`) | Để trợ lý AI xem video, viết văn bản cho từng nền tảng, tạo `publish.json` và kiểm tra |
+| **Trợ lý đăng bài Maitian (repo này)** | Adapter cho từng nền tảng: mở trang đăng, tải video và ảnh bìa, điền văn bản, đặt lịch |
+| Maitian | Chạy khi nào, chạy tới đâu, chống trùng, tới giờ lấy link, mỗi ngày thu thập dữ liệu, thông báo qua Feishu (bản VN dùng Telegram) |
 
-麦田直接加载本仓库的 `lib/`（在 `config.json` 的 `pluginDir` 填本仓库路径），所以平台改版只需要更新这一个仓库。单独用插件时，按下面「视频多平台分发」在侧边栏里操作即可。
+Maitian tải trực tiếp thư mục `lib/` của repo này (điền đường dẫn repo này vào `pluginDir` trong `config.json`), nên khi nền tảng thay đổi giao diện chỉ cần cập nhật repo này. Dùng riêng plugin thì thao tác trong thanh bên theo mục “Phân phối video đa nền tảng” bên dưới.
 
-## 视频多平台分发
+## Phân phối video đa nền tảng
 
-1. 每期视频准备一个工程目录（建议放在 NAS 或固定的「视频导出」文件夹下）：
+1. Mỗi video chuẩn bị một thư mục dự án (nên đặt trên NAS hoặc thư mục “Video xuất” cố định):
 
    ```
    视频导出/系列名/第几期/
@@ -96,52 +101,52 @@
      publish.json
    ```
 
-   `publish.json` 的格式见 [docs/multi-platform-design.md](docs/multi-platform-design.md)。也可以从发布素材 md 直接生成：`node tools/make-publish.mjs <发布素材.md> <工程目录>`（会顺带校验）
-2. 先在 Chrome 里登录好各个平台的创作者后台
-3. 打开插件面板，切到「视频分发」，点「选择」选中「视频导出」文件夹，并填好它在本机的绝对路径
-4. 点一期工程，看校验结果，勾选要发的平台，点「一键填写所选平台」
-5. 插件在后台依次打开各平台上传页并填写，你可以关掉面板去做别的。工具栏图标会显示进度，结束时弹通知
-6. 全部变成「待你发布」后，逐个标签页检查、补上必填的声明项，自己点发布（设了定时就点「定时发布」）
+   Định dạng của `publish.json` xem tại [docs/multi-platform-design.md](docs/multi-platform-design.md). Cũng có thể tạo trực tiếp từ file md chứa nội dung đăng bài: `node tools/make-publish.mjs <发布素材.md> <工程目录>` (sẽ kiểm tra kèm theo)
+2. Đăng nhập trước vào trang quản trị creator của từng nền tảng trên Chrome
+3. Mở bảng plugin, chuyển sang tab “Phân phối video”, bấm “Chọn” để chọn thư mục “Video xuất”, và điền đường dẫn tuyệt đối của nó trên máy này
+4. Bấm vào một dự án, xem kết quả kiểm tra, tick chọn nền tảng muốn đăng, bấm “Điền một lần cho các nền tảng đã chọn”
+5. Plugin lần lượt mở trang đăng của từng nền tảng ở chế độ nền và điền, bạn có thể đóng bảng đi làm việc khác. Biểu tượng trên thanh công cụ hiển thị tiến độ, xong sẽ hiện thông báo
+6. Khi tất cả chuyển thành “Chờ bạn đăng”, lần lượt kiểm tra từng tab, bổ sung các mục khai báo bắt buộc, rồi tự bấm đăng (đã đặt lịch thì bấm “Đăng theo lịch”)
 
-<p align="center"><img src="docs/readme/panel-video.png" width="380" alt="视频分发面板：选发布工程、校验、勾选平台、一键填写" /></p>
+<p align="center"><img src="docs/readme/panel-video.png" width="380" alt="Bảng phân phối video: chọn dự án đăng, kiểm tra, tick chọn nền tảng, một lần bấm điền" /></p>
 
-> 浏览器顶部会出现「正在调试此浏览器」的提示条，这是插件用 Chrome 调试接口上传本地视频，填写结束后会自动断开。
-> 各平台上传页的结构和实测细节见 [docs/platform-notes.md](docs/platform-notes.md)。
+> Ở đầu trình duyệt sẽ hiện thanh nhắc “Đang gỡ lỗi trình duyệt này” — đó là plugin dùng giao diện gỡ lỗi của Chrome để tải video local, điền xong sẽ tự ngắt kết nối.
+> Cấu trúc trang đăng của từng nền tảng và chi tiết đã kiểm chứng thực tế xem tại [docs/platform-notes.md](docs/platform-notes.md).
 
-## X 长文使用
+## Sử dụng bài dài trên X
 
-<p align="center"><img src="https://github.com/CzzzzzzJ/mdldm-maitian-publisher/releases/download/media/demo.gif" width="720" alt="X 长文流程演示：点插件图标、选 Obsidian 笔记、一键插入 X 长文草稿" /></p>
+<p align="center"><img src="https://github.com/CzzzzzzJ/mdldm-maitian-publisher/releases/download/media/demo.gif" width="720" alt="Demo quy trình bài dài trên X: bấm biểu tượng plugin, chọn ghi chú Obsidian, một lần bấm chèn vào bản nháp bài dài trên X" /></p>
 
-1. 在 X 上新建一篇长文，停在编辑页（`x.com/compose/articles/edit/...`）
-2. 点工具栏的插件图标，右侧打开面板，切到「X 长文」
-3. 第一次使用：点「选择」，选中你的 Obsidian 库文件夹。之后每次打开面板，最多点一下「授权」
-4. 在列表里点选笔记（按最近修改排序，可搜索），确认预览里的结构和图片
-5. 点「插入到当前长文草稿」，等进度跑完，检查后自己发布
+1. Tạo một bài dài mới trên X, dừng ở trang chỉnh sửa (`x.com/compose/articles/edit/...`)
+2. Bấm biểu tượng plugin trên thanh công cụ, bảng mở ra ở bên phải, chuyển sang tab “Bài dài trên X”
+3. Lần đầu dùng: bấm “Chọn”, chọn thư mục thư viện Obsidian của bạn. Sau đó mỗi lần mở bảng, tối đa chỉ cần bấm “Ủy quyền” một lần
+4. Bấm chọn ghi chú trong danh sách (sắp xếp theo thời gian sửa gần nhất, có thể tìm kiếm), kiểm tra cấu trúc và hình ảnh trong bản xem trước
+5. Bấm “Chèn vào bản nháp bài dài hiện tại”, đợi tiến độ chạy xong, kiểm tra lại rồi tự đăng
 
-> X 长文（Articles）需要开通 X 的付费订阅才能使用。
+> Bài dài trên X (Articles) cần đăng ký gói trả phí của X mới dùng được.
 
-## 笔记写法
+## Cách viết ghi chú
 
-照平时的 Obsidian 写法就行：
+Viết như cách viết Obsidian bình thường:
 
-| Obsidian 里 | X 长文里 |
+| Trong Obsidian | Trong bài dài trên X |
 | --- | --- |
-| frontmatter `title:`，或第一个 `# H1` | 标题 |
-| frontmatter `cover:`，或 H1 后、正文前的第一张图 | 封面（建议 5:2） |
-| H1 之前的内容 | 忽略，适合写备注、发布清单 |
-| `##` / `###` | 小标题 |
-| 每一行文字 | 一个段落 |
-| `**加粗**` `==高亮==` `*斜体*` `~~删除线~~` `[文字](链接)` | 对应格式（高亮转成加粗） |
-| `> 引用`、`> [!tip] callout` | 引用块 |
-| `- 列表`、`1. 列表` | 无序 / 有序列表 |
-| `![[图片.png]]`、`![](图片.png)` | 图片，按出现顺序插入 |
-| `![[视频.mp4]]` | 一行加粗占位文字，视频需在编辑器里手动上传 |
-| `---` 分割线、`%%注释%%` | 忽略 |
+| frontmatter `title:`, hoặc `# H1` đầu tiên | Tiêu đề |
+| frontmatter `cover:`, hoặc hình đầu tiên sau H1, trước nội dung chính | Ảnh bìa (nên dùng tỉ lệ 5:2) |
+| Nội dung trước H1 | Bỏ qua, phù hợp để viết ghi chú, checklist đăng bài |
+| `##` / `###` | Tiêu đề nhỏ |
+| Mỗi dòng chữ | Một đoạn văn |
+| `**in đậm**` `==tô sáng==` `*in nghiêng*` `~~gạch ngang~~` `[chữ](link)` | Định dạng tương ứng (tô sáng chuyển thành in đậm) |
+| `> trích dẫn`, `> [!tip] callout` | Khối trích dẫn |
+| `- danh sách`, `1. danh sách` | Danh sách không thứ tự / có thứ tự |
+| `![[ảnh.png]]`, `![](ảnh.png)` | Ảnh, chèn theo thứ tự xuất hiện |
+| `![[video.mp4]]` | Một dòng chữ in đậm giữ chỗ, video cần tải lên thủ công trong trình chỉnh sửa |
+| `---` đường phân cách, `%%ghi chú%%` | Bỏ qua |
 
-图片按「笔记所在目录 → 库根目录 → 全库同名文件」的顺序查找。超过 4MB 或不是 PNG/JPEG/WebP 的图会自动压成 JPEG。
+Ảnh được tìm theo thứ tự “thư mục chứa ghi chú → thư mục gốc của thư viện → file cùng tên trong toàn bộ thư viện”. Ảnh trên 4 MB hoặc không phải PNG/JPEG/WebP sẽ tự nén thành JPEG.
 
 <details>
-<summary>示例笔记</summary>
+<summary>Ghi chú ví dụ</summary>
 
 ```markdown
 ---
@@ -164,53 +169,53 @@ tags: [X长文]
 
 </details>
 
-## 原理和踩过的坑
+## Nguyên lý và các lỗi đã gặp
 
-X 长文编辑器基于 Draft.js。插件用 `chrome.scripting.executeScript({ world: 'MAIN' })` 在页面里运行 [`lib/engine.js`](lib/engine.js)，通过 React fiber 拿到 `editorState`，再用模拟粘贴写入内容。
+Trình chỉnh sửa bài dài trên X dựa trên Draft.js. Plugin dùng `chrome.scripting.executeScript({ world: 'MAIN' })` để chạy [`lib/engine.js`](lib/engine.js) trong trang, lấy `editorState` qua React fiber, rồi ghi nội dung bằng cách mô phỏng thao tác dán.
 
-- **光标**：DOM selection 对 Draft 不可靠，每次写入前都用 `forceSelection` 把光标放到文末
-- **格式丢失**：粘贴片段的第一块会并入光标所在块，并继承它的格式（小标题会变成普通段落）。所以每段前面垫一个零宽占位段落，写完再统一清理
-- **图片被冲掉**：图片刚上传完立刻写文字，图片会消失。所以每张图之后等待几秒（面板里可调，默认 12 秒）
-- **封面**：页面上的 `input[data-testid=fileInput]` 是封面上传入口，不是正文插图
-- **漏段**：插完按顺序核对每段文字，缺了就在原位补回（补回的段落不带加粗和链接）
+- **Con trỏ**: DOM selection không đáng tin với Draft, trước mỗi lần ghi đều dùng `forceSelection` để đưa con trỏ về cuối văn bản
+- **Mất định dạng**: khối đầu tiên của đoạn dán sẽ nhập vào khối đang đặt con trỏ và kế thừa định dạng của nó (tiêu đề nhỏ sẽ thành đoạn thường). Vì vậy trước mỗi đoạn chèn thêm một đoạn giữ chỗ có độ rộng bằng không, viết xong rồi dọn sạch cùng lúc
+- **Ảnh bị xóa mất**: vừa tải ảnh xong mà viết chữ ngay, ảnh sẽ biến mất. Vì vậy sau mỗi ảnh đợi vài giây (chỉnh được trong bảng, mặc định 12 giây)
+- **Ảnh bìa**: `input[data-testid=fileInput]` trên trang là cổng tải ảnh bìa, không phải ảnh chèn trong nội dung
+- **Thiếu đoạn**: chèn xong đối chiếu từng đoạn theo thứ tự với bản gốc, đoạn nào thiếu thì chèn lại đúng vị trí (đoạn chèn lại không giữ in đậm và link)
 
-> 这是非官方工具，依赖 X 编辑器的页面结构。X 改版后可能失效，欢迎提 Issue。
+> Đây là công cụ không chính thức, phụ thuộc vào cấu trúc trang của trình chỉnh sửa X. Sau khi X đổi giao diện có thể không dùng được, mời bạn gửi Issue.
 
-### 视频分发的做法
+### Cách làm của phần phân phối video
 
-各平台上传页都用 `chrome.debugger`（Chrome DevTools Protocol）操作：[`lib/cdp.js`](lib/cdp.js) 用 `DOM.setFileInputFiles` 把本地绝对路径交给上传框（能穿透 Shadow DOM，大视频不经过 JS 内存），用 `Input.insertText` 和真实按键输入文字，需要悬停才出现的按钮用真实鼠标事件。每个平台一个适配器，放在 [`lib/platforms/`](lib/platforms/)，平台改版只需要修对应的文件。
+Các trang đăng của từng nền tảng đều thao tác bằng `chrome.debugger` (Chrome DevTools Protocol): [`lib/cdp.js`](lib/cdp.js) dùng `DOM.setFileInputFiles` để đưa đường dẫn tuyệt đối trên máy vào ô tải lên (xuyên được Shadow DOM, video lớn không đi qua bộ nhớ JS), dùng `Input.insertText` và phím bấm thật để nhập chữ, nút chỉ hiện khi di chuột qua thì dùng sự kiện chuột thật. Mỗi nền tảng một adapter, đặt trong [`lib/platforms/`](lib/platforms/), nền tảng đổi giao diện chỉ cần sửa file tương ứng.
 
-### 文件
+### Tệp
 
-- `sidepanel.*`：面板界面；`video.js`：视频分发页签
-- `lib/publish.js`：扫描工程、按平台调度、等上传完成
-- `lib/bundle.js`：`publish.json` 校验规则（`tools/validate.mjs` 是命令行版）
-- `lib/platforms/*.js`：B 站、小红书、抖音、视频号、YouTube、X、Instagram 的适配器
-- `lib/cdp.js`：Chrome 调试接口驱动
-- `lib/devbridge.js`、`tools/`：开发用的本机桥接，只在「加载已解压的扩展程序」时启用
-- `tools/try-adapter.mjs`：在命令行里对真实上传页跑一个适配器的填写（`node --import ./tools/adapter-loader.mjs tools/try-adapter.mjs <平台> <工程目录>`；设 `CDP_PORT` 可直连带调试端口的 Chrome）
-- `lib/md.js`：Obsidian Markdown → 片段（测试：`node tests/md.test.mjs <笔记路径>`）
-- `lib/engine.js`：在编辑页里执行的插入引擎
-- `lib/vault.js`：读取本地库（File System Access API，授权句柄存在 IndexedDB）
+- `sidepanel.*`: giao diện bảng; `video.js`: tab phân phối video
+- `lib/publish.js`: quét dự án, điều phối theo nền tảng, đợi tải lên hoàn tất
+- `lib/bundle.js`: quy tắc kiểm tra `publish.json` (`tools/validate.mjs` là bản dòng lệnh)
+- `lib/platforms/*.js`: adapter của Bilibili, Xiaohongshu, Douyin, Video Channels, YouTube, X, Instagram — **bản VN bổ sung thêm adapter mới: TikTok (`lib/platforms/tiktok.js`) và Facebook (`lib/platforms/facebook.js`)**
+- `lib/cdp.js`: điều khiển giao diện gỡ lỗi của Chrome
+- `lib/devbridge.js`, `tools/`: cầu nối local dùng khi phát triển, chỉ bật khi “Tải tiện ích đã giải nén”
+- `tools/try-adapter.mjs`: chạy thử một adapter điền form trên trang đăng thật từ dòng lệnh (`node --import ./tools/adapter-loader.mjs tools/try-adapter.mjs <平台> <工程目录>`; đặt `CDP_PORT` để kết nối trực tiếp tới Chrome đang mở cổng gỡ lỗi)
+- `lib/md.js`: Obsidian Markdown → đoạn nội dung (kiểm tra: `node tests/md.test.mjs <笔记路径>`)
+- `lib/engine.js`: engine chèn chạy trong trang chỉnh sửa
+- `lib/vault.js`: đọc thư viện local (File System Access API, handle ủy quyền lưu trong IndexedDB)
 
-## 联系作者
+## Liên hệ tác giả
 
-<p align="center"><a href="https://www.mdldm.club/ai-course-promotion?utm_source=github&utm_medium=readme&utm_campaign=publisher"><img src="docs/readme/author.png" alt="麦当 mdldm · 0 基础 AI Agent 教学博主 · mdldm.club 知识站" /></a></p>
+<p align="center"><a href="https://www.mdldm.club/ai-course-promotion?utm_source=github&utm_medium=readme&utm_campaign=publisher"><img src="docs/readme/author.png" alt="麦当 mdldm · Blogger dạy AI Agent từ con số 0 · Trang kiến thức mdldm.club" /></a></p>
 
-本项目由 **麦当mdldm** 开发，是我「一人公司」内容工作流里的一环。
+Dự án này do **麦当mdldm** phát triển, là một phần trong quy trình làm nội dung “công ty một người” của tôi.
 
-- **想学会用 AI 做出自己的工具和产品**：访问 👉 [**麦当的知识站 mdldm.club**](https://www.mdldm.club/ai-course-promotion?utm_source=github&utm_medium=readme&utm_campaign=publisher)。0 基础 AI Agent / Vibe Coding 系列课、每周会员直播、答疑群都在这里
-- **想搭一个自己的知识付费站**：看我开源的 [mdldm Knowledge Kit](https://github.com/CzzzzzzJ/mdldm-knowledge-kit)
-- **Bug 和功能建议**：提 [GitHub Issue](https://github.com/CzzzzzzJ/mdldm-maitian-publisher/issues)
-- **课程合作、品牌合作、企业 AI 培训**：通过 [X / Twitter](https://x.com/czzzzzzJ_) 或 [个人联系页](https://www.mdldm.club/about) 联系，或在 B 站、小红书、抖音搜索 **麦当mdldm**
+- **Muốn học cách dùng AI làm ra công cụ và sản phẩm của riêng mình**: truy cập 👉 [**Trang kiến thức của 麦当 mdldm.club**](https://www.mdldm.club/ai-course-promotion?utm_source=github&utm_medium=readme&utm_campaign=publisher). Khóa học AI Agent / Vibe Coding từ con số 0, livestream hàng tuần cho thành viên, nhóm hỏi đáp đều ở đây
+- **Muốn tự dựng một trang bán kiến thức trả phí của riêng mình**: xem [mdldm Knowledge Kit](https://github.com/CzzzzzzJ/mdldm-knowledge-kit) mã nguồn mở của tôi
+- **Lỗi và đề xuất tính năng**: gửi [GitHub Issue](https://github.com/CzzzzzzJ/mdldm-maitian-publisher/issues)
+- **Hợp tác khóa học, hợp tác thương hiệu, đào tạo AI cho doanh nghiệp**: liên hệ qua [X / Twitter](https://x.com/czzzzzzJ_) hoặc [trang liên hệ cá nhân](https://www.mdldm.club/about), hoặc tìm **麦当mdldm** trên Bilibili, Xiaohongshu, Douyin
 
-| 个人微信 |
+| WeChat cá nhân |
 | --- |
-| <img src="docs/assets/wechat-personal.jpg" width="280" alt="麦当mdldm 个人微信二维码" /> |
-| 扫码添加，备注 `X长文插件` |
+| <img src="docs/assets/wechat-personal.jpg" width="280" alt="Mã QR WeChat cá nhân của 麦当mdldm" /> |
+| Quét mã để kết bạn, ghi chú `X长文插件` |
 
-如果这个插件帮你省了时间，欢迎点个 ⭐ Star，也欢迎在 X 上 [@czzzzzzJ_](https://x.com/czzzzzzJ_) 告诉我你用它发了什么。
+Nếu plugin này giúp bạn tiết kiệm thời gian, hãy bấm ⭐ Star, và cho tôi biết bạn đã dùng nó đăng gì bằng cách nhắn [@czzzzzzJ_](https://x.com/czzzzzzJ_) trên X.
 
 ## License
 
-[Apache License 2.0](LICENSE)。Apache-2.0 不授予 `mdldm`、麦当名称或 Logo 的商标权。
+[Apache License 2.0](LICENSE). Apache-2.0 không cấp quyền thương hiệu đối với tên `mdldm`, tên 麦当 hay Logo.
